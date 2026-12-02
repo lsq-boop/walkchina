@@ -6,7 +6,7 @@
 
 项目已部署到 GitHub Pages，浏览器直接打开即可体验：
 
-> https://&lt;你的用户名&gt;.github.io/walkchina/
+> https://lsq-boop.github.io/walkchina/
 
 静态演示版说明：
 - 无需后端，账号与数据保存在**浏览器本地（localStorage）**，不同浏览器/设备互不相通；
