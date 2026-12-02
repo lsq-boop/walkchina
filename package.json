@@ -1,0 +1,13 @@
+{
+  "name": "walkchina",
+  "version": "1.0.0",
+  "description": "行走中国 · 智能旅途规划师（MySQL 全栈版，结构化分表 + DBeaver 可视化）",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "mysql2": "^3.24.6"
+  }
+}

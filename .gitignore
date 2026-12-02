@@ -1,0 +1,18 @@
+# 本地大文件，不入库
+tools/
+node_modules/
+
+# 用户数据与运行产物
+data/
+server.log
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# 临时文件
+_diag.html
+_shot*.png
+*.log
+.DS_Store
+Thumbs.db
