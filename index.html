@@ -2194,6 +2194,22 @@ function photoUrl(key,w,h,seed){
   var id=arr[Math.abs(hashCode(String(seed||key)))%arr.length];
   return "https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w="+(w||600)+"&h="+(h||400)+"&fit=crop";
 }
+/* 图片加载失败兜底：首次失败 1.2s 后自动重试一次；再失败用按 alt 文本生成的渐变 SVG 占位，弱网/图源抖动不白屏 */
+function fallbackCover(el){
+  if(!el||el.dataset.fb)return;el.dataset.fb="1";
+  var txt=(el.getAttribute("alt")||"旅行").replace(/\s+/g,"").slice(0,2)||"旅行";
+  var s=0;for(var i=0;i<txt.length;i++)s=(s*31+txt.charCodeAt(i))>>>0;
+  var h1=s%360,h2=(h1+55)%360;
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl('+h1+',72%,80%)"/><stop offset="1" stop-color="hsl('+h2+',72%,66%)"/></linearGradient></defs><rect width="480" height="320" fill="url(#g)"/><text x="50%" y="54%" text-anchor="middle" font-size="72" fill="rgba(255,255,255,.9)" font-family="sans-serif">'+txt+'</text></svg>';
+  el.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+document.addEventListener("error",function(e){
+  var t=e.target;
+  if(t&&t.tagName==="IMG"&&t.src&&String(t.src).indexOf("data:image/svg+xml")<0&&!t.dataset.fb){
+    if(!t.dataset.retry){t.dataset.retry="1";var sep=String(t.src).indexOf("?")>=0?"&":"?";setTimeout(function(){t.src=t.src+sep+"r=1";},1200);}
+    else fallbackCover(t);
+  }
+},true);
 function px(id,w,h){return "https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w="+(w||600)+"&h="+(h||400)+"&fit=crop";}
 function photoForSpot(s,c){
   var t=((s&&s.n)||"")+" "+((s&&s.desc)||"")+" "+((s&&s.type)||"")+" "+((c&&c.n)||"");
