@@ -63,6 +63,10 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.86);backdr
 .step p{margin:3px 0 0;color:var(--ink-2);font-size:12px;line-height:1.6}
 .badge-btn{position:relative;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-size:13px;color:var(--ink-2)}
 .badge-btn .cnt{position:absolute;top:-6px;right:-6px;background:var(--coral);color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.repo-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #cfe0ff;background:linear-gradient(100deg,#f4f8ff,#f8fbff);color:var(--brand)!important;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:700;white-space:nowrap;transition:transform .18s,box-shadow .18s,border-color .18s}
+.repo-btn:hover{transform:translateY(-1px);border-color:var(--brand);box-shadow:0 6px 16px rgba(59,123,255,.14)}
+.repo-btn .arrow{font-size:15px;line-height:1}
+@media(max-width:560px){.repo-btn{padding:7px 9px;font-size:12px}.repo-btn .label{display:none}}
 
 .hero{background:linear-gradient(120deg,#eef3ff 0%,#f3fbf9 55%,#fff6ee 100%);border-bottom:1px solid var(--line)}
 .hero-in{padding:56px 0 50px;display:flex;align-items:center;justify-content:space-between;gap:40px}
@@ -1087,6 +1091,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 40px;text
       <a href="#dashboard" data-page="dashboard">数据看板</a><a href="#orders" data-page="orders">订单中心</a>
     </nav>
     <div class="nav-sys">
+      <a class="repo-btn" href="https://github.com/lsq-boop/walkchina" target="_blank" rel="noopener noreferrer" title="查看项目源代码与说明文档"><span class="label">GitHub 仓库</span><span class="arrow">↗</span></a>
       <button class="badge-btn" id="openRes">我的预约<span class="cnt" id="resCnt">0</span></button>
       <div id="authArea"></div>
     </div>
